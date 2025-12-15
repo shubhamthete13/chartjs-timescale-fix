@@ -495,11 +495,12 @@ export default class TimeScale extends Scale {
   getLabelForValue(value) {
     const adapter = this._adapter;
     const timeOpts = this.options.time;
+    const unit = this._unit;
 
     if (timeOpts.tooltipFormat) {
       return adapter.format(value, timeOpts.tooltipFormat);
     }
-    return adapter.format(value, timeOpts.displayFormats.datetime);
+    return adapter.format(value, timeOpts.displayFormats[unit] || timeOpts.displayFormats.datetime);
   }
 
   /**

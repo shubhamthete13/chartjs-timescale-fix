@@ -456,6 +456,39 @@ describe('Time scale tests', function() {
     }
   });
 
+  it('should use unit-specific displayFormats in getLabelForValue', function() {
+  var chart = window.acquireChart({
+    type: 'line',
+    data: {
+      datasets: [{
+        xAxisID: 'x',
+        data: [{x: '2024-10-01T00:00:00', y: 1}]
+      }]
+    },
+    options: {
+      scales: {
+        x: {
+          type: 'time',
+          time: {
+            unit: 'day',
+            displayFormats: {
+              day: 'YYYY-MM-DD',
+              datetime: 'MMM D, YYYY, h:mm:ss a'
+            }
+          }
+        }
+      }
+    }
+  });
+
+  var xScale = chart.scales.x;
+  var controller = chart.getDatasetMeta(0).controller;
+  var value = controller.getParsed(0)[xScale.id];
+  
+  expect(xScale.getLabelForValue(value)).toBe('2024-10-01');
+});
+
+
   it('should round to isoWeekday', function() {
     var chart = window.acquireChart({
       type: 'line',

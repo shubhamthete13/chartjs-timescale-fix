@@ -1,0 +1,18 @@
+diff --git a/src/scales/scale.time.js b/src/scales/scale.time.js
+index f82d43ad..dc9ee7f4 100644
+--- a/src/scales/scale.time.js
++++ b/src/scales/scale.time.js
+@@ -495,11 +495,12 @@ export default class TimeScale extends Scale {
+   getLabelForValue(value) {
+     const adapter = this._adapter;
+     const timeOpts = this.options.time;
++    const unit = this._unit;
+ 
+     if (timeOpts.tooltipFormat) {
+       return adapter.format(value, timeOpts.tooltipFormat);
+     }
+-    return adapter.format(value, timeOpts.displayFormats.datetime);
++    return adapter.format(value, timeOpts.displayFormats[unit] || timeOpts.displayFormats.datetime);
+   }
+ 
+   /**
